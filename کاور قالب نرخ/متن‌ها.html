@@ -1,0 +1,74 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Morabba;src:url(fonts/Morabba-Black.ttf);font-weight:900}
+@font-face{font-family:Peyda;src:url(fonts/Peyda-Bold.ttf);font-weight:700}
+@font-face{font-family:Peyda;src:url(fonts/Peyda-Medium.ttf);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1254px;height:1254px;overflow:hidden}
+.stage{position:relative;width:1254px;height:1254px;
+  background:url(tpl.png) center/cover no-repeat;font-family:Peyda;color:#fff}
+.icon{position:absolute;top:16px;left:562px;width:130px;height:130px;
+  border-radius:28px;object-fit:contain}
+
+.slot{position:absolute;display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;text-align:right}
+
+/* 1 — کادر عنوان  x232..1022 , y250..432 */
+#s1{left:236px;top:250px;width:772px;height:182px;padding:0 4px}
+#s1 .h{font-family:Morabba;font-weight:900;font-size:66px;line-height:1;
+  color:#fff;text-shadow:0 5px 22px rgba(0,0,0,.55)}
+#s1 .b{margin-top:14px;font-weight:700;font-size:34px;line-height:1.15;
+  color:#eaffd9;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+
+/* 2 — نوار نارنجی  y588..714 */
+#s2{left:664px;top:588px;width:392px;height:126px;padding:0 8px}
+#s2 .h{font-family:Morabba;font-weight:900;font-size:37px;line-height:1;
+  color:#fff;text-shadow:0 2px 9px rgba(110,45,0,.6)}
+#s2 .b{margin-top:9px;font-weight:700;font-size:31px;line-height:1.1;
+  color:#fff8ee;text-shadow:0 2px 9px rgba(110,45,0,.6)}
+
+/* 3 — کادر A  y730..830 */
+#s3{left:664px;top:730px;width:382px;height:100px;padding:0 6px}
+#s3 .b{font-weight:700;font-size:33px;line-height:1.25;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.6)}
+
+/* 4 — کادر B  y858..962 */
+#s4{left:664px;top:858px;width:382px;height:104px;padding:0 6px}
+#s4 .b{font-weight:700;font-size:33px;line-height:1.25;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.6)}
+</style></head><body><div class="stage">
+<img class="icon" src="icon.png">
+
+<div class="slot" id="s1">
+  <div class="h">افزونه بچرخون</div>
+  <div class="b">گردونه شانس و جایزه برای ووکامرس</div>
+</div>
+
+<div class="slot" id="s2">
+  <div class="h">کوپن تخفیف واقعی</div>
+  <div class="b">خودکار در ووکامرس</div>
+</div>
+
+<div class="slot" id="s3"><div class="b">۱۴ نوع جایزه</div></div>
+<div class="slot" id="s4"><div class="b">۳۶ تم آماده</div></div>
+</div>
+<script>
+// هر متن را تا جا شدن کامل در کادرش کوچک می‌کند
+function fit(slot){
+  const box=slot;
+  const maxH=box.clientHeight;
+  const kids=[...box.children];
+  let scale=1;
+  for(let i=0;i<60;i++){
+    const h=kids.reduce((a,k)=>a+k.getBoundingClientRect().height,0)
+          + (kids.length-1?parseFloat(getComputedStyle(kids[1]).marginTop)||0:0);
+    const over=Math.max(...kids.map(k=>k.scrollWidth-k.clientWidth));
+    if(over<=0 && h<=maxH) break;
+    scale*=0.97;
+    kids.forEach(k=>{k.style.fontSize=(parseFloat(k.dataset.fs||k.style.fontSize||getComputedStyle(k).fontSize)*0.97)+'px';k.dataset.fs=parseFloat(k.style.fontSize);});
+  }
+  return scale;
+}
+document.querySelectorAll('.slot').forEach(fit);
+</script>
+</body></html>
