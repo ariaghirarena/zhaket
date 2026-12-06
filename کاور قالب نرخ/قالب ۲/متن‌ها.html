@@ -1,0 +1,57 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Morabba;src:url(fonts/Morabba-Black.ttf);font-weight:900}
+@font-face{font-family:Peyda;src:url(fonts/Peyda-Bold.ttf);font-weight:700}
+@font-face{font-family:Peyda;src:url(fonts/Peyda-Medium.ttf);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1254px;height:1254px;overflow:hidden}
+.stage{position:relative;width:1254px;height:1254px;
+  background:url(tpl2.png) center/cover no-repeat;font-family:Peyda;color:#fff}
+.icon{position:absolute;top:8px;left:562px;width:134px;height:134px;
+  border-radius:30px;object-fit:contain}
+
+.slot{position:absolute;display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;text-align:right}
+
+/* کادر عنوان  x275..980 , y378..538 */
+#t{left:280px;top:378px;width:660px;height:160px;padding:0 34px}
+#t .h{font-family:Morabba;font-weight:900;font-size:56px;line-height:1;
+  color:#fff;text-shadow:0 5px 20px rgba(0,0,0,.55)}
+#t .b{margin-top:12px;font-weight:700;font-size:28px;line-height:1.34;
+  color:#eaffd9;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+
+/* نوارها: راست‌چین، تا قبل از آیکون (x≈985) */
+#b1{left:185px;top:571px;width:790px;height:89px;padding:0 26px}
+#b2{left:185px;top:668px;width:790px;height:80px;padding:0 26px}
+#b3{left:185px;top:775px;width:790px;height:90px;padding:0 26px}
+#b4{left:185px;top:872px;width:790px;height:83px;padding:0 26px}
+.slot .b{font-weight:700;font-size:29px;line-height:1.28;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.55)}
+#b1 .b,#b3 .b{text-shadow:0 2px 9px rgba(110,45,0,.55)}
+</style></head><body><div class="stage">
+<img class="icon" src="icon.png">
+
+<div class="slot" id="t">
+  <div class="h">افزونه بچرخون</div>
+  <div class="b">گردونه شانس و جایزه برای ووکامرس<br>کوپن واقعی، خودکار و بدون خطا</div>
+</div>
+
+<div class="slot" id="b1"><div class="b">جایزه در ووکامرس خودکار<br>ثبت می‌شود، بدون خطا</div></div>
+<div class="slot" id="b2"><div class="b">۱۴ نوع جایزه، از کوپن<br>تا ارسال رایگان</div></div>
+<div class="slot" id="b3"><div class="b">کوپن تکی و انبوه<br>مستقیم روی ووکامرس</div></div>
+<div class="slot" id="b4"><div class="b">۳۶ تم و ۵۱ قانون شانس<br>امتیاز و باشگاه مشتریان</div></div>
+</div>
+<script>
+document.querySelectorAll('.slot').forEach(slot=>{
+  const kids=[...slot.children];
+  const fits=()=>kids.every(k=>k.scrollWidth<=k.clientWidth+1);
+  const totalH=()=>kids.reduce((a,k)=>a+k.getBoundingClientRect().height,0)
+     + kids.slice(1).reduce((a,k)=>a+(parseFloat(getComputedStyle(k).marginTop)||0),0);
+  for(let i=0;i<90;i++){
+    if(fits() && totalH()<=slot.clientHeight) break;
+    kids.forEach(k=>{const cur=parseFloat(k.style.fontSize||getComputedStyle(k).fontSize);
+      k.style.fontSize=(cur*0.975)+'px';});
+  }
+});
+</script>
+</body></html>
